@@ -2,13 +2,13 @@
 
 public class Building
 {
-    private int number;           
-    private double height;      
-    private int floors;         
-    private int flats;          
-    private int entrances;     
+    private int number;
+    private double height;
+    private int floors;
+    private int flats;
+    private int entrances;
 
-    private static int lastNumber = 0; 
+    private static int lastNumber = 0;
 
     public Building(double height, int floors, int flats, int entrances)
     {
@@ -31,7 +31,7 @@ public class Building
     public void SetFlats(int f) { flats = f; }
     public void SetEntrances(int e) { entrances = e; }
 
-    
+
     public double FloorHeight()
     {
         return height / floors;
@@ -42,7 +42,7 @@ public class Building
         return (double)flats / entrances;
     }
 
-   
+
     public double FlatsPerFloor()
     {
         return (double)flats / floors;
