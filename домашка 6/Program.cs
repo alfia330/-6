@@ -1,76 +1,63 @@
-﻿using System;
+﻿// Упражнение 7.1 - 7.3
+enum BankAccountType { Savings, Checking, Deposit }
 
-public class Building
+class BankAccount
 {
-    private int number;        
-    private double height;      
-    private int floors;      
-    private int flats;         
-    private int entrances;      
+    private static int _counter = 0;       // 7.2: статический счетчик
+    private readonly int _number;          // 7.2: номер генерируется сам
+    private decimal _balance;
+    private BankAccountType _type;
 
-    private static int lastNumber = 0; 
-
-    public Building(double height, int floors, int flats, int entrances)
+    public BankAccount(BankAccountType type, decimal balance = 0)
     {
-        lastNumber++;
-        this.number = lastNumber;
-        this.height = height;
-        this.floors = floors;
-        this.flats = flats;
-        this.entrances = entrances;
+        _number = ++_counter;              // 7.2: уникальный номер
+        _type = type;
+        _balance = balance;
     }
 
-    public int GetNumber() { return number; }
-    public double GetHeight() { return height; }
-    public int GetFloors() { return floors; }
-    public int GetFlats() { return flats; }
-    public int GetEntrances() { return entrances; }
+    public int Number => _number;
+    public decimal Balance => _balance;
+    public BankAccountType Type => _type;
 
-    public void SetHeight(double h) { height = h; }
-    public void SetFloors(int f) { floors = f; }
-    public void SetFlats(int f) { flats = f; }
-    public void SetEntrances(int e) { entrances = e; }
+    public void SetType(BankAccountType type) => _type = type;
 
-    
-    public double FloorHeight()
+    // 7.3: снять со счета
+    public bool Withdraw(decimal amount)
     {
-        return height / floors;
+        if (amount <= 0 || amount > _balance) return false;
+        _balance -= amount;
+        return true;
     }
 
-    
-    public double FlatsPerEntrance()
+    // 7.3: положить на счет
+    public void Deposit(decimal amount)
     {
-        return (double)flats / entrances;
+        if (amount > 0) _balance += amount;
     }
 
-    
-    public double FlatsPerFloor()
-    {
-        return (double)flats / floors;
-    }
-
-    public void Print()
-    {
-        Console.WriteLine($"Здание № {number}");
-        Console.WriteLine($"  Высота: {height} м, этажей: {floors}");
-        Console.WriteLine($"  Квартир: {flats}, подъездов: {entrances}");
-        Console.WriteLine($"  Высота этажа: {FloorHeight():F2} м");
-        Console.WriteLine($"  Квартир в подъезде: {FlatsPerEntrance():F2}");
-        Console.WriteLine($"  Квартир на этаже: {FlatsPerFloor():F2}");
-    }
+    public override string ToString() =>
+        $"Счет №{_number}, тип: {_type}, баланс: {_balance}";
 }
 
 class Program
 {
     static void Main()
     {
-        Building b1 = new Building(30, 10, 120, 4);
-        b1.Print();
+        var acc1 = new BankAccount(BankAccountType.Savings, 1000);
+        var acc2 = new BankAccount(BankAccountType.Checking);
 
-        b1.SetFlats(140);
-        b1.Print();
+        Console.WriteLine(acc1);
+        Console.WriteLine(acc2);
 
-        Building b2 = new Building(15, 5, 60, 2);
-        b2.Print();
+        acc1.Deposit(500);
+        Console.WriteLine($"После пополнения: {acc1}");
+
+        Console.WriteLine(acc1.Withdraw(2000)
+            ? $"Снято 2000. {acc1}"
+            : "Недостаточно средств");
+
+        Console.WriteLine(acc1.Withdraw(300)
+            ? $"Снято 300. {acc1}"
+            : "Недостаточно средств");
     }
 }
